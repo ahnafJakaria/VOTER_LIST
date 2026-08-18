@@ -26,7 +26,6 @@
             --area-kadir: linear-gradient(135deg, #10b981, #047857);
         }
 
-        /* ===== FORCE EXACT COLORS IN PDF / PRINT ===== */
         * {
             margin: 0;
             padding: 0;
@@ -41,7 +40,7 @@
             background: var(--bg-gradient);
             background-attachment: fixed;
             min-height: 100vh;
-            padding: 8px;
+            padding: 6px;
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -55,7 +54,7 @@
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
             border-radius: 16px;
-            padding: 12px;
+            padding: 10px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
             border: 1px solid var(--glass-border);
         }
@@ -66,33 +65,33 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
             border-bottom: 2px solid rgba(99, 102, 241, 0.2);
-            gap: 10px;
+            gap: 8px;
         }
 
         .header-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .header-icon {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             background: linear-gradient(135deg, #ff007f, #7928ca);
-            border-radius: 12px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             color: #fff;
             box-shadow: 0 6px 15px rgba(255, 0, 127, 0.35);
         }
 
         .header h1 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
             line-height: 1.2;
         }
@@ -112,7 +111,7 @@
         }
 
         .header h1 small {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
             color: #475569;
             display: block;
@@ -121,19 +120,19 @@
 
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .header-actions button {
-            padding: 6px 14px;
+            padding: 5px 12px;
             border: none;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             color: white;
         }
 
@@ -148,17 +147,17 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
+            gap: 6px;
+            margin-bottom: 8px;
             width: 100%;
         }
 
         .search-panel input {
             width: 100% !important;
-            padding: 8px 12px;
+            padding: 8px 10px;
             border: 2px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-family: inherit;
             font-weight: 600;
             background: white;
@@ -174,10 +173,10 @@
 
         .search-panel select {
             flex: 1;
-            padding: 8px;
+            padding: 6px 8px;
             border: 2px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-family: inherit;
             font-weight: 600;
             background: white;
@@ -193,16 +192,16 @@
 
         .search-panel .btn-group button {
             flex: 1;
-            padding: 8px;
+            padding: 7px;
             border: none;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .search-panel .btn-group .search-btn {
@@ -220,26 +219,26 @@
             display: flex;
             justify-content: flex-start;
             flex-wrap: wrap;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             background: rgba(255, 255, 255, 0.7);
-            padding: 6px 10px;
+            padding: 5px 8px;
             border-radius: 10px;
             gap: 6px;
         }
 
         .stats-bar .left {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             font-weight: 700;
             flex-wrap: wrap;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             width: 100%;
         }
 
         .stats-bar .left span {
             background: white;
-            padding: 3px 8px;
-            border-radius: 12px;
+            padding: 2px 6px;
+            border-radius: 10px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.05);
             display: flex;
             align-items: center;
@@ -250,7 +249,7 @@
         .stats-bar .left .stat-female { color: #db2777; border-left: 3px solid #db2777; }
         .stats-bar .left .stat-result { color: #059669; border-left: 3px solid #059669; }
 
-        /* ===== TABLE WRAPPER (NO SCROLL ON MOBILE) ===== */
+        /* ===== TABLE WRAPPER ===== */
         .table-wrapper {
             width: 100%;
             overflow-x: hidden;
@@ -262,31 +261,32 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             table-layout: fixed;
         }
 
         th {
             color: white;
             font-weight: 700;
-            padding: 8px 4px;
+            padding: 8px 2px;
             text-align: center;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        th:nth-child(1) { background: #1e293b; width: 10%; }
+        /* MOBILE ADJUSTED COLUMN WIDTHS FOR DOB FULL VISIBILITY */
+        th:nth-child(1) { background: #1e293b; width: 8%; }
         th:nth-child(2) { background: #4f46e5; width: 28%; }
         th:nth-child(3) { background: #0284c7; width: 22%; }
         th:nth-child(4) { background: #059669; width: 0%; display: none; }
         th:nth-child(5) { background: #d97706; width: 0%; display: none; }
-        th:nth-child(6) { background: #db2777; width: 20%; }
-        th:nth-child(7) { background: #7c3aed; width: 20%; }
+        th:nth-child(6) { background: #db2777; width: 26%; } /* Expanded for DOB */
+        th:nth-child(7) { background: #7c3aed; width: 16%; }
 
         td {
-            padding: 8px 3px;
+            padding: 7px 2px;
             border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
             text-align: center;
@@ -301,16 +301,16 @@
             background: #10b981 !important;
             color: #ffffff !important;
             font-weight: 700;
-            padding: 1px 4px;
+            padding: 1px 3px;
             border-radius: 4px;
         }
 
         .serial-col {
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-family: 'Fira Code', monospace;
-            padding: 2px 4px;
-            border-radius: 6px;
+            padding: 2px 3px;
+            border-radius: 4px;
             color: white !important;
             display: inline-block;
         }
@@ -323,39 +323,42 @@
 
         .name-col {
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: #1e1b4b;
             text-align: left;
-            padding-left: 4px;
+            padding-left: 3px;
         }
 
         .voter-no-col {
             font-family: 'Fira Code', monospace;
             font-weight: 700;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #0284c7;
-            background: rgba(56, 189, 248, 0.1);
-            padding: 2px 4px;
-            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 2px 3px;
+            border-radius: 4px;
         }
 
+        /* FULLY VISIBLE DOB STYLING FOR PHONE */
         .dob-col {
             font-family: 'Fira Code', monospace;
             font-weight: 700;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: #be123c;
             background: #fff1f2;
-            padding: 2px 4px;
-            border-radius: 12px;
+            padding: 3px 5px;
+            border-radius: 6px;
             border: 1px solid #fecdd3;
+            display: inline-block;
+            letter-spacing: -0.2px;
         }
 
         .area-badge {
-            padding: 2px 6px;
-            border-radius: 12px;
+            padding: 2px 4px;
+            border-radius: 10px;
             color: white;
             font-weight: 700;
-            font-size: 0.68rem;
+            font-size: 0.62rem;
             display: inline-block;
         }
 
@@ -648,7 +651,7 @@
 
     <script>
         const myVoterData = [
-               
+                  
  { serial: "০০০১", name: "মোহাম্মদ সানাউল্লাহ মিঞা", voterNo: "৬৭১৪৭৯৭৬৬০০৯", father: "মোঃ উকিল উদ্দিন মিঞা", mother: "হাওয়াতোন নেছা", profession: "ব্যবসা", birth: "২৬/০৮/১৯৭২", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০২", name: "প্রাণ গোপাল সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪০", father: "সুরীন্দ্র সাহা", mother: "ঠাকুর দাসী", profession: "ব্যবসা", birth: "০৩/০৬/১৯৫৫", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০৩", name: "মিন্টু কুমার সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪২", father: "প্রাণ গোপাল সাহা", mother: "সবিতা রানী সাহা", profession: "ব্যবসা", birth: "১২/০৭/১৯৮৩", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
@@ -3973,8 +3976,8 @@
  
 
     
-        
-        
+       
+       
         ];
 
         function toEnglishNum(str) {
@@ -3998,12 +4001,11 @@
             return bangla.split('').map(char => map[char] || char).join('');
         }
 
-        /* ===== ADVANCED FLEXIBLE DATE NORMALIZER ===== */
+        /* FLEXIBLE DATE NORMALIZER */
         function getNormalizedDateVariants(dateStr) {
             if (!dateStr) return [];
             let engStr = toEnglishNum(dateStr).trim();
             
-            // Clean up delimiters to standard slash /
             let cleanStr = engStr.replace(/[.\-]/g, '/');
             let parts = cleanStr.split('/');
             
@@ -4038,7 +4040,6 @@
             const fatherEng = toEnglishName(row.father);
             const motherEng = toEnglishName(row.mother);
 
-            // Generate date search terms for flexibility
             const dateVariants = getNormalizedDateVariants(row.birth).join(' ');
 
             const searchText = [
