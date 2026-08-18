@@ -4,757 +4,741 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>ভোটার তালিকা - জাকারিয়া</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* ===== ADVANCED MODERN COLOR PALETTE & VARIABLES ===== */
         :root {
-            --primary: #2563eb;
-            --secondary: #7c3aed;
-            --cyan: #06b6d4;
-            --success: #10b981;
-            --dark: #0f172a;
-            --glass: rgba(255, 255, 255, .72);
-            --shadow: 0 25px 70px rgba(15, 23, 42, .12);
-            --radius: 28px;
-            --bg-body: radial-gradient(circle at top left, #7c3aed44 0%, transparent 35%),
-                        radial-gradient(circle at top right, #2563eb44 0%, transparent 35%),
-                        radial-gradient(circle at bottom left, #06b6d444 0%, transparent 35%),
-                        linear-gradient(135deg, #eef4ff, #f8fbff, #edf7ff);
-            --bg-app: rgba(255, 255, 255, .72);
-            --border-app: rgba(255, 255, 255, .65);
-            --text-primary: #0f172a;
-            --text-secondary: #1f3b54;
-            --bg-search: #f8fbff;
-            --border-search: #e2e8f0;
-            --bg-table-even: #f8fbff;
-            --bg-table-hover: #eef6ff;
-            --bg-stats: rgba(255, 255, 255, .5);
-            --bg-pagination: white;
-            --shadow-pagination: 0 8px 16px rgba(15, 23, 42, .06);
-            --modal-bg: linear-gradient(160deg, #ffffff 0%, #f5f9ff 100%);
-            --slip-row-bg: #fafcff;
-            --slip-row-alt: #f5f8fe;
-            --slip-highlight: #eff6ff;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #311042 70%, #0284c7 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #0f172a;
+            --title-gradient: linear-gradient(90deg, #ff007f, #7928ca, #00dfd8, #ff007f);
+            
+            /* Area Specific Colors */
+            --area-yousuf: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            --area-bhola: linear-gradient(135deg, #ec4899, #be185d);
+            --area-maiz: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            --area-purba: linear-gradient(135deg, #f59e0b, #d97706);
+            --area-kadir: linear-gradient(135deg, #10b981, #047857);
         }
-        body.dark-mode {
-            --bg-body: radial-gradient(circle at top left, #1e293b 0%, transparent 35%),
-                       radial-gradient(circle at top right, #1e3a8a 0%, transparent 35%),
-                       radial-gradient(circle at bottom left, #0f172a 0%, transparent 35%),
-                       linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
-            --bg-app: rgba(30, 41, 59, .85);
-            --border-app: rgba(255, 255, 255, .1);
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --bg-search: #1e293b;
-            --border-search: #334155;
-            --bg-table-even: #1e293b;
-            --bg-table-hover: #334155;
-            --bg-stats: rgba(30, 41, 59, .6);
-            --bg-pagination: #1e293b;
-            --shadow-pagination: 0 8px 16px rgba(0,0,0,0.3);
-            --modal-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-            --slip-row-bg: #1e293b;
-            --slip-row-alt: #172032;
-            --slip-highlight: #1e3a5f;
-            color-scheme: dark;
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
+
         body {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            background: var(--bg-body);
-            background-size: 220% 220%;
-            animation: bgMove 15s ease infinite;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
             min-height: 100vh;
-            padding: 12px;
-            overflow-x: hidden;
-            transition: background 0.3s, color 0.2s;
-            color: var(--text-primary);
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: var(--text-main);
         }
-        @keyframes bgMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+
         .app-container {
             width: 100%;
-            max-width: 1550px;
-            margin: auto;
-            background: var(--bg-app);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid var(--border-app);
-            border-radius: 30px;
-            box-shadow: var(--shadow);
-            padding: 16px 18px;
-            position: relative;
-            overflow: hidden;
-            transition: .4s;
+            max-width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 30px rgba(124, 58, 237, 0.2);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
+        /* ===== HEADER DESIGN ===== */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 18px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #0f172a, #1d4ed8, #2563eb);
-            color: white;
-            box-shadow: 0 12px 30px rgba(37, 99, 235, .20);
+            flex-wrap: wrap;
+            padding-bottom: 12px;
             margin-bottom: 14px;
-            position: relative;
-            overflow: hidden;
-            min-height: 60px;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+            gap: 12px;
         }
-        .header::before {
-            content: "";
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255, 255, 255, .10), transparent);
-            right: -180px;
-            top: -180px;
-            animation: rotateGlow 18s linear infinite;
-        }
-        @keyframes rotateGlow {
-            100% { transform: rotate(360deg); }
-        }
+
         .header-left {
             display: flex;
             align-items: center;
-            gap: 10px;
-            z-index: 2;
-            flex-wrap: wrap;
+            gap: 14px;
         }
+
         .header-icon {
-            width: 40px;
-            height: 40px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff007f, #7928ca);
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(15px);
-            font-size: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .10);
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(255, 0, 127, 0.35);
+            animation: floatIcon 3s ease-in-out infinite alternate;
         }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-4px) rotate(5deg); }
+        }
+
         .header h1 {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.5rem;
+            font-weight: 800;
             line-height: 1.2;
-            color: white;
-            letter-spacing: -0.3px;
         }
-        .header small {
-            display: block;
-            color: #dbeafe;
-            font-size: .55rem;
-            margin-top: 0px;
-            font-weight: 400;
-            letter-spacing: 0.3px;
+
+        .header h1 .highlight {
+            background: var(--title-gradient);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 6s ease infinite;
         }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header h1 small {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            display: inline-block;
+            margin-left: 8px;
+            -webkit-text-fill-color: initial;
+        }
+
         .header-actions {
             display: flex;
-            gap: 6px;
-            z-index: 2;
-            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
         }
+
         .header-actions button {
-            padding: 5px 12px;
+            padding: 8px 18px;
             border: none;
-            border-radius: 40px;
-            font-size: .65rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .35s;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; }
-        .btn-success { background: linear-gradient(135deg, #10b981, #34d399); color: white; }
-        .btn-dark-toggle { background: rgba(255,255,255,0.15); color: white; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2); }
-        .header-actions button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, .25); }
-        .search-panel {
-            display: grid;
-            grid-template-columns: 2.5fr 1fr 1fr auto;
-            gap: 12px;
-            padding: 14px 18px;
-            margin-bottom: 14px;
-            border-radius: 22px;
-            background: var(--bg-app);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-app);
-            box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
-        }
-        .search-panel input, .search-panel select {
-            height: 48px;
-            border: none;
-            border-radius: 14px;
-            padding: 0 18px;
-            font-size: 14px;
-            background: var(--bg-search);
-            transition: .35s;
-            box-shadow: inset 0 0 0 2px var(--border-search);
-            color: var(--text-primary);
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            width: 100%;
-        }
-        .search-panel input::placeholder { color: #94a3b8; font-weight: 500; font-size: 13px; }
-        .search-panel input:focus, .search-panel select:focus {
-            outline: none;
-            background: var(--bg-search);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, .12), inset 0 0 0 2px #2563eb;
-        }
-        .btn-group { display: flex; gap: 10px; }
-        .search-btn {
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            color: white;
-            border: none;
-            padding: 0 18px;
-            border-radius: 12px;
+            border-radius: 50px;
             font-weight: 700;
+            font-size: 0.85rem;
             cursor: pointer;
-            box-shadow: 0 8px 18px rgba(37, 99, 235, .18);
-            font-size: 13px;
-            height: 46px;
-        }
-        .clear-btn {
-            background: var(--bg-pagination);
-            color: var(--text-primary);
-            border: 1px solid var(--border-search);
-            padding: 0 14px;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-            height: 46px;
-        }
-        .stats-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-            padding: 2px 12px;
-            background: var(--bg-stats);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            gap: 4px;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
-        .stats-bar .left {
+
+        .header-actions .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+        }
+        .header-actions .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.45);
+        }
+
+        .header-actions .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .header-actions .btn-success:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+        }
+
+        /* ===== SEARCH PANEL ===== */
+        .search-panel {
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.9), rgba(226, 232, 240, 0.9));
+            border-radius: 16px;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .search-panel input,
+        .search-panel select {
+            padding: 8px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            font-weight: 600;
+            background: white;
+            outline: none;
+            flex: 1 1 160px;
+            color: #1e293b;
+            transition: all 0.25s ease;
+        }
+
+        .search-panel input:focus,
+        .search-panel select:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .search-panel .btn-group {
             display: flex;
             gap: 8px;
+        }
+
+        .search-panel .btn-group button {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-panel .btn-group .search-btn {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);
+        }
+        .search-panel .btn-group .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45);
+        }
+
+        .search-panel .btn-group .clear-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+        .search-panel .btn-group .clear-btn:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            display: flex;
+            justify-content: flex-start;
             flex-wrap: wrap;
-            font-size: 10px;
-            font-weight: 500;
-            color: var(--text-secondary);
+            align-items: center;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 14px;
+            border-radius: 14px;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
+
+        .stats-bar .left {
+            display: flex;
+            gap: 10px;
+            font-weight: 700;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            width: 100%;
+        }
+
         .stats-bar .left span {
-            background: var(--bg-pagination);
-            padding: 2px 10px;
-            border-radius: 30px;
-            font-size: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            color: var(--text-primary);
+            background: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        .stats-bar .left .stat-total { color: #2563eb; }
-        .stats-bar .left .stat-male { color: #2563eb; }
-        .stats-bar .left .stat-female { color: #be185d; }
-        .stats-bar .left .stat-result { color: #2563eb; }
+
+        .stats-bar .left .stat-total { color: #4338ca; border-left: 4px solid #4338ca; }
+        .stats-bar .left .stat-male { color: #0284c7; border-left: 4px solid #0284c7; }
+        .stats-bar .left .stat-female { color: #db2777; border-left: 4px solid #db2777; }
+        .stats-bar .left .stat-result { color: #059669; border-left: 4px solid #059669; }
+
+        /* ===== TABLE WRAPPER ===== */
         .table-wrapper {
-            overflow: auto;
-            border-radius: 18px;
-            background: var(--bg-app);
-            box-shadow: 0 12px 30px rgba(15, 23, 42, .04);
-            border: 1px solid var(--border-app);
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
         }
+
         table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            min-width: 750px;
+            font-size: 0.88rem;
+            min-width: 850px;
         }
-        thead th {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: linear-gradient(135deg, #1e3a5f, #2563eb);
+
+        th {
             color: white;
-            font-size: 12px;
-            padding: 10px 12px;
-            font-weight: 600;
+            font-weight: 700;
+            padding: 12px 10px;
             white-space: nowrap;
-            letter-spacing: 0.3px;
+            text-align: center;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 3px solid rgba(0,0,0,0.1);
         }
-        tbody tr { transition: .15s; cursor: pointer; }
-        tbody tr:nth-child(even) { background: var(--bg-table-even); }
-        tbody tr:hover { background: var(--bg-table-hover); }
+
+        th:nth-child(1) { background: linear-gradient(135deg, #1e293b, #334155); }
+        th:nth-child(2) { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+        th:nth-child(3) { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+        th:nth-child(4) { background: linear-gradient(135deg, #059669, #10b981); }
+        th:nth-child(5) { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        th:nth-child(6) { background: linear-gradient(135deg, #db2777, #f43f5e); }
+        th:nth-child(7) { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+
         td {
-            padding: 14px 12px;
-            font-size: 13px;
-            border-bottom: 1px solid var(--border-app);
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
-            color: var(--text-primary);
-            white-space: nowrap;
+            text-align: center;
+            transition: all 0.25s ease;
         }
-        .serial-col { font-size: 14px; font-weight: 700; color: #2563eb; white-space: nowrap; font-family: 'Inter', monospace; }
-        .name-col { font-size: 15px; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
-        .bottom-pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-            padding: 4px 0;
-        }
-        .bottom-pagination button {
-            background: var(--bg-pagination);
-            color: var(--text-primary);
-            border: 1px solid var(--border-app);
-            padding: 4px 14px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 11px;
+
+        tbody tr {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
-            transition: all 0.2s ease;
         }
-        .bottom-pagination button:hover:not(:disabled) {
-            background: #1a5a8c;
-            color: white;
-            border-color: #1a5a8c;
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 50%, #f0f9ff 100%) !important;
+            transform: scale(1.002) translateY(-1px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
+            z-index: 5;
+            position: relative;
         }
-        .bottom-pagination button:disabled { opacity: 0.3; cursor: default; }
-        .bottom-pagination span {
-            font-weight: 600;
-            font-size: 11px;
-            color: var(--text-primary);
-            background: var(--bg-pagination);
-            padding: 4px 14px;
+
+        tbody tr:hover td { color: #0f172a; }
+
+        .highlight-word {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+        }
+
+        /* SERIAL COLUMN COLOR VARIATIONS */
+        .serial-col {
+            font-weight: 800;
+            font-size: 0.95rem;
+            font-family: 'Fira Code', monospace;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 4px 0;
+            color: white !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .serial-color-1 { background: linear-gradient(135deg, #e11d48, #be123c); }
+        .serial-color-2 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .serial-color-3 { background: linear-gradient(135deg, #059669, #047857); }
+        .serial-color-4 { background: linear-gradient(135deg, #d97706, #b45309); }
+        .serial-color-5 { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+        .name-col {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1e1b4b;
+            text-align: left;
+            padding-left: 16px;
+        }
+
+        .voter-no-col {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            color: #0284c7;
+            background: rgba(56, 189, 248, 0.08);
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .dob-col {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            color: #be123c;
+            background: #fff1f2;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid #fecdd3;
+            letter-spacing: 0.5px;
+        }
+
+        .area-badge {
+            padding: 4px 12px;
             border-radius: 30px;
-            box-shadow: var(--shadow-pagination);
+            color: white;
+            font-weight: 700;
+            font-size: 0.78rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            display: inline-block;
         }
+
+        .area-yousuf { background: var(--area-yousuf); }
+        .area-bhola { background: var(--area-bhola); }
+        .area-maiz { background: var(--area-maiz); }
+        .area-purba { background: var(--area-purba); }
+        .area-kadir { background: var(--area-kadir); }
+
+        /* ===== MODAL ===== */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(10, 38, 71, 0.5);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            padding: 12px;
+            padding: 16px;
         }
+
         .modal-overlay.active { display: flex; }
+
         .modal-content {
-            background: var(--modal-bg);
+            background: white;
             border-radius: 28px;
             padding: 0;
-            max-width: 480px;
+            max-width: 500px;
             width: 100%;
-            max-height: 95vh;
-            overflow-y: auto;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+            max-height: 92vh;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
             position: relative;
-            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 1px solid var(--border-app);
-            color: var(--text-primary);
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255,255,255,0.8);
+            display: flex;
+            flex-direction: column;
         }
-        @keyframes slideUp {
-            from { opacity: 0; transform: scale(0.95) translateY(30px); }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+
         .modal-content .close-btn {
             position: absolute;
-            top: 10px;
-            right: 12px;
-            font-size: 1.2rem;
+            top: 14px;
+            right: 14px;
+            font-size: 1.1rem;
             background: rgba(255,255,255,0.9);
             border: none;
             cursor: pointer;
-            color: #4a5f7a;
-            transition: all 0.3s;
-            width: 34px;
-            height: 34px;
+            color: #0f172a;
+            transition: all 0.25s;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 10;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-weight: 800;
         }
+
         .modal-content .close-btn:hover {
-            background: #fee2e2;
-            color: #dc2626;
+            background: #ef4444;
+            color: white;
             transform: rotate(90deg);
         }
+
         .slip-header {
             position: relative;
-            background: linear-gradient(135deg, #0a2647 0%, #1a5a8c 50%, #2563eb 100%);
-            padding: 18px 18px 14px;
-            border-radius: 28px 28px 0 0;
-            overflow: hidden;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+            padding: 20px 20px 14px;
             text-align: center;
+            color: white;
         }
-        .slip-header-bg {
-            position: absolute;
-            top: -60%;
-            right: -20%;
-            width: 280px;
-            height: 280px;
-            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
-            border-radius: 50%;
+
+        .slip-icon { font-size: 2.2rem; display: block; margin-bottom: 2px; }
+        .slip-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
+        .slip-subtitle { font-size: 0.72rem; opacity: 0.9; margin: 2px 0 6px; }
+        .slip-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
         }
-        .slip-header-content { position: relative; z-index: 2; }
-        .slip-icon { font-size: 2.2rem; display: block; margin-bottom: 0px; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.15)); }
-        .slip-title { font-size: 1.3rem; font-weight: 800; color: white; margin: 0; letter-spacing: 1px; }
-        .slip-subtitle { font-size: 0.6rem; color: rgba(255,255,255,0.7); margin: 0px 0 4px; letter-spacing: 0.5px; }
-        .slip-badge { display: inline-block; background: rgba(255,255,255,0.10); padding: 2px 12px; border-radius: 30px; font-size: 0.5rem; color: rgba(255,255,255,0.8); letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.05); }
+
         .slip-serial-area-box {
-            background: linear-gradient(135deg, #e8f0fe, #dbeafe);
-            border-radius: 14px;
-            padding: 10px 18px 12px;
-            margin: -12px 16px 12px 16px;
-            box-shadow: 0 4px 20px rgba(37,99,235,0.10);
-            position: relative;
-            z-index: 3;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 18px;
+            padding: 10px 16px;
+            margin: 12px 16px 8px 16px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.15);
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            border: 2px solid #bae6fd;
         }
-        body.dark-mode .slip-serial-area-box {
-            background: linear-gradient(135deg, #1e3a5f, #1e293b);
-        }
-        .slip-serial-area-box .serial-box {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+
         .slip-serial-area-box .serial-box .label {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #1d3b5a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0369a1;
         }
+
         .slip-serial-area-box .serial-box .value {
             font-size: 2rem;
             font-weight: 900;
-            color: #0a2647;
-            letter-spacing: 2px;
+            color: #0284c7;
+            font-family: 'Fira Code', monospace;
             background: white;
             padding: 0 14px;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-            font-family: 'Inter', monospace;
-            border: 2px solid rgba(37,99,235,0.10);
-            min-width: 45px;
-            text-align: center;
-            line-height: 1.2;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: inline-block;
+            margin-left: 6px;
         }
-        body.dark-mode .slip-serial-area-box .serial-box .value {
-            background: #0f172a;
-            color: #f1f5f9;
-            border-color: #334155;
-        }
-        .slip-serial-area-box .area-box {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            background: rgba(255,255,255,0.5);
-            padding: 2px 14px;
-            border-radius: 30px;
-            border: 1px solid rgba(37,99,235,0.08);
-        }
-        body.dark-mode .slip-serial-area-box .area-box {
-            background: rgba(15,23,42,0.5);
-            border-color: #334155;
-        }
-        .slip-serial-area-box .area-box .label {
-            font-size: 0.6rem;
-            font-weight: 600;
-            color: #1d3b5a;
-        }
+
         .slip-serial-area-box .area-box .value {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #0a2647;
+            font-size: 0.9rem;
+            font-weight: 800;
         }
-        body.dark-mode .slip-serial-area-box .area-box .label,
-        body.dark-mode .slip-serial-area-box .area-box .value {
-            color: #e2e8f0;
+
+        .slip-body {
+            padding: 8px 16px;
+            flex: 1;
+            overflow-y: auto;
         }
-        .slip-body { padding: 4px 18px 8px; }
+
         .slip-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 14px;
-            border-radius: 10px;
-            margin-bottom: 4px;
-            gap: 8px;
-            background: var(--slip-row-bg);
-            border: 1px solid var(--border-app);
-            transition: all 0.2s ease;
-            font-size: 0.9rem;
-            min-height: 44px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 0.88rem;
         }
-        .slip-row:hover { border-color: #b3cfe5; }
+
         .slip-row .label {
-            font-weight: 600;
-            color: var(--text-secondary);
-            flex-shrink: 0;
-            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
         }
+
         .slip-row .value {
             text-align: right;
-            font-weight: 500;
-            word-break: break-word;
-            color: var(--text-primary);
-            font-size: 0.85rem;
-        }
-        .slip-row:nth-child(odd) { background: var(--slip-row-bg); }
-        .slip-row:nth-child(even) { background: var(--slip-row-alt); }
-        .slip-row.highlight-row-voter { background: var(--slip-highlight); border-left: 4px solid #8b5cf6; }
-        .slip-row.highlight-row-voter .value { font-weight: 700; color: #7c3aed; }
-        .slip-row.highlight-row-birth { background: var(--slip-highlight); border-left: 4px solid #0ea5e9; }
-        .slip-row.highlight-row-birth .value { font-weight: 600; color: #0284c7; font-family: 'Inter', monospace; font-size: 0.85rem; }
-        .slip-row.highlight-row-gender { background: var(--slip-highlight); border-left: 4px solid #ec4899; }
-        .slip-row.highlight-row-gender .value { font-weight: 600; color: #be185d; }
-        .slip-gender-badge {
-            display: inline-block;
-            padding: 3px 18px;
-            border-radius: 40px;
             font-weight: 700;
-            font-size: 0.85rem;
+            color: #0f172a;
         }
-        .slip-gender-badge.male { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e3a8a; }
-        .slip-gender-badge.female { background: linear-gradient(135deg, #fce4ec, #f8bbd0); color: #880e4f; }
-        .slip-footer { padding: 0 18px 14px; }
+
+        .slip-row.highlight-row {
+            background: linear-gradient(90deg, #fef2f2, #ffe4e6);
+            border-left: 5px solid #f43f5e;
+        }
+
+        .slip-row.highlight-row .value {
+            color: #be123c;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .slip-row.voter-highlight {
+            background: linear-gradient(90deg, #f0fdf4, #dcfce7);
+            border-left: 5px solid #10b981;
+        }
+
+        .slip-row.voter-highlight .value {
+            color: #047857;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .slip-footer {
+            padding: 10px 16px 14px;
+            background: #fafafa;
+            border-top: 1px solid #f1f5f9;
+        }
+
         .slip-watermark {
             text-align: center;
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            border-top: 2px dashed var(--border-app);
-            padding-top: 6px;
-            margin-top: 4px;
-            opacity: 0.85;
-            letter-spacing: 1px;
-            font-weight: 600;
-            background: var(--bg-app);
-            border-radius: 30px;
-            padding: 6px 0;
-        }
-        .slip-watermark .heart { color: #ef4444; display: inline-block; animation: heartbeat 1.5s ease-in-out infinite; }
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-        .slip-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-            flex-wrap: wrap;
-        }
-        .slip-actions button {
-            flex: 1;
-            padding: 10px 16px;
-            border: none;
-            border-radius: 40px;
+            font-size: 0.78rem;
+            color: #475569;
             font-weight: 700;
-            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .slip-actions button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.9rem;
             cursor: pointer;
-            min-width: 60px;
             transition: all 0.3s ease;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
-        .slip-actions .slip-download-btn {
-            background: linear-gradient(135deg, #047857, #10b981);
-            color: white;
-            box-shadow: 0 4px 16px rgba(5,150,105,0.25);
+
+        .slip-actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
         }
-        .slip-actions .slip-download-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(5,150,105,0.35); }
-        @media (max-width: 768px) {
-            .search-panel { grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 8px; }
-            .search-panel input { grid-column: 1 / -1; height: 48px; font-size: 14px; }
-            .search-panel select { height: 42px; font-size: 12px; padding: 0 10px; }
-            .btn-group { grid-column: 1 / -1; display: flex; gap: 8px; }
-            .search-btn, .clear-btn { flex: 1; height: 42px; font-size: 12px; padding: 0 12px; }
-            .stats-bar { flex-direction: column; align-items: stretch; padding: 4px 12px; }
-            .stats-bar .left { justify-content: center; }
-            .table-wrapper { border-radius: 14px; }
-            table { min-width: 600px; }
-            td { font-size: 12px; padding: 12px 8px; white-space: nowrap; }
-            thead th { font-size: 10px; padding: 8px 8px; }
-            .header { padding: 6px 12px; min-height: 50px; }
-            .header h1 { font-size: 0.9rem; }
-            .header-icon { width: 32px; height: 32px; font-size: 16px; }
-            .header-actions button { padding: 4px 8px; font-size: 0.55rem; }
-            .header-actions .btn-success { display: none; }
-            .modal-content { max-width: 95%; margin: 6px; max-height: 95vh; }
-            .header-actions .btn-dark-toggle { padding: 2px 6px; font-size: 0.5rem; min-width: 28px; }
-            .slip-row { padding: 10px 14px; font-size: 0.9rem; min-height: 44px; border-radius: 10px; margin-bottom: 4px; }
-            .slip-row .label { font-size: 0.8rem; }
-            .slip-row .value { font-size: 0.85rem; }
-            .slip-serial-area-box .serial-box .value { font-size: 1.8rem; padding: 0 14px; }
-            .slip-header { padding: 16px 16px 12px; }
-            .slip-title { font-size: 1.2rem; }
-            .slip-icon { font-size: 2rem; }
-            .slip-body { padding: 4px 16px 6px; }
-            .slip-footer { padding: 0 16px 12px; }
-            .slip-actions button { padding: 10px 14px; font-size: 0.75rem; }
-            .slip-watermark { font-size: 0.6rem; padding: 6px 0; }
-        }
-        @media (max-width: 500px) {
-            body { padding: 4px; }
-            .app-container { padding: 8px; border-radius: 16px; }
-            .header { flex-direction: column; text-align: center; gap: 6px; padding: 8px; }
-            .header-left { flex-direction: column; gap: 4px; }
-            .header h1 { font-size: 0.8rem; }
-            .header-actions { width: 100%; justify-content: center; }
-            .header-actions button { flex: 1; white-space: nowrap; font-size: 0.5rem; padding: 4px 6px; }
-            .header-actions .btn-dark-toggle { flex: 0.4; font-size: 0.45rem; padding: 2px 4px; min-width: 24px; }
-            .header-actions .btn-success { display: none; }
-            .search-panel { grid-template-columns: 1fr 1fr; padding: 10px 10px; gap: 6px; }
-            .search-panel input { grid-column: 1 / -1; height: 44px; font-size: 13px; padding: 0 12px; }
-            .search-panel select { height: 38px; font-size: 11px; padding: 0 8px; }
-            .btn-group { grid-column: 1 / -1; gap: 6px; }
-            .search-btn, .clear-btn { height: 38px; font-size: 11px; padding: 0 10px; }
-            .serial-col { font-size: 0.65rem; }
-            .name-col { font-size: 0.7rem; }
-            td { font-size: 0.55rem; padding: 10px 4px; white-space: nowrap; }
-            th { font-size: 0.45rem; padding: 6px 3px; }
-            .stats-bar .left span { font-size: 0.5rem; padding: 1px 6px; }
-            .bottom-pagination button { font-size: 0.5rem; padding: 2px 8px; }
-            .bottom-pagination span { font-size: 0.5rem; padding: 2px 8px; }
-            .slip-serial-area-box .serial-box .value { font-size: 1.6rem; padding: 0 12px; }
-            .slip-row { font-size: 0.85rem; padding: 8px 12px; min-height: 40px; border-radius: 8px; margin-bottom: 3px; }
-            .slip-row .label { font-size: 0.75rem; }
-            .slip-row .value { font-size: 0.8rem; }
-            .slip-title { font-size: 1.1rem; }
-            .slip-icon { font-size: 1.8rem; }
-            .modal-content { max-width: 100%; margin: 4px; }
-        }
-        @media print {
-            body { background: white !important; padding: 0; }
-            .app-container { box-shadow: none !important; border-radius: 0 !important; padding: 4px !important; background: white !important; backdrop-filter: none !important; }
-            .search-panel, .stats-bar .left, .header-actions, .btn-group, .bottom-pagination { display: none !important; }
-            .table-wrapper { border: none !important; box-shadow: none !important; }
-            th { background: #f0f4fa !important; }
-            .stats-bar { background: transparent !important; backdrop-filter: none !important; justify-content: flex-end; }
-            .modal-overlay { display: none !important; }
-            td, th { font-size: 0.5rem !important; padding: 4px 2px !important; }
-            .header { background: #0f172a !important; border-bottom-color: #ccc; }
+
+        @media (max-width: 640px) {
+            .app-container { padding: 8px; border-radius: 10px; }
+            .header h1 { font-size: 1.2rem; }
+            .search-panel input, .search-panel select { flex: 1 1 100%; }
+            th, td { font-size: 0.75rem; padding: 8px 4px; }
+            .slip-serial-area-box { flex-direction: column; gap: 6px; text-align: center; }
         }
     </style>
 </head>
 <body>
-<div class="app-container" id="appContainer">
-    <div class="header">
-        <div class="header-left">
-            <div class="header-icon">🗳️</div>
-            <h1><span class="highlight">ভোটার তালিকা</span><small>রূপগঞ্জ · ইউসুফগঞ্জ · তৈরি করেছে জাকারিয়া</small></h1>
-        </div>
-        <div class="header-actions">
-            <button class="btn-dark-toggle" id="darkToggle"><i class="fas fa-moon"></i></button>
-            <button class="btn-primary" id="printBtn"><i class="fas fa-print"></i> প্রিন্ট</button>
-        </div>
-    </div>
-    <div class="search-panel">
-        <input type="text" id="searchInput" placeholder="🔍 বাংলা/ইংরেজি - নাম, সিরিয়াল, ভোটার নম্বর, পিতা, মাতা, জন্ম (যেমন: 10.1.2003)">
-        <select id="areaFilter">
-            <option value="">সব এলাকা</option>
-            <option value="ইউসুফগঞ্জ">ইউসুফগঞ্জ</option>
-            <option value="ভোলানাথপুর">ভোলানাথপুর</option>
-            <option value="মাইজগাঁও">মাইজগাঁও</option>
-            <option value="ইউসুফগঞ্জ পূর্বাচল">ইউসুফগঞ্জ পূর্বাচল</option>
-            <option value="কাদিরারটেক">কাদিরারটেক</option>
-        </select>
-        <select id="genderFilter">
-            <option value="">সব লিঙ্গ</option>
-            <option value="পুরুষ">পুরুষ</option>
-            <option value="মহিলা">মহিলা</option>
-        </select>
-        <div class="btn-group">
-            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> অনুসন্ধান</button>
-            <button class="clear-btn" id="clearBtn"><i class="fas fa-undo"></i> রিসেট</button>
-        </div>
-    </div>
-    <div class="stats-bar">
-        <div class="left">
-            <span class="stat-total"><i class="fas fa-users"></i> মোট: <strong id="totalCount">0</strong></span>
-            <span class="stat-male"><i class="fas fa-male"></i> পুরুষ: <strong id="maleCount">0</strong></span>
-            <span class="stat-female"><i class="fas fa-female"></i> মহিলা: <strong id="femaleCount">0</strong></span>
-            <span class="stat-result"><i class="fas fa-filter"></i> ফলাফল: <strong id="resultCount">0</strong></span>
-        </div>
-    </div>
-    <div class="table-wrapper">
-        <table id="voterTable">
-            <thead><tr><th>সিরিয়াল</th><th>নাম</th><th>ভোটার নম্বর</th><th>পিতা</th><th>মাতা</th><th>জন্ম তারিখ</th><th>এলাকা</th></tr></thead>
-            <tbody id="tableBody"></tbody>
-        </table>
-    </div>
-    <div class="bottom-pagination">
-        <button id="bottomPrev" disabled><i class="fas fa-chevron-left"></i> আগে</button>
-        <span id="bottomPageInfo">পৃষ্ঠা ১ / ১</span>
-        <button id="bottomNext">পরে <i class="fas fa-chevron-right"></i></button>
-        <button class="btn-success" id="downloadPdfBtn" style="background:linear-gradient(135deg,#10b981,#34d399);color:white;border:none;padding:4px 14px;border-radius:30px;font-weight:600;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><i class="fas fa-file-pdf"></i> PDF</button>
-    </div>
-</div>
-<div class="modal-overlay" id="slipModal">
-    <div class="modal-content">
-        <button class="close-btn" id="modalCloseBtn">✕</button>
-        <div class="slip-header">
-            <div class="slip-header-bg"></div>
-            <div class="slip-header-content">
-                <div class="slip-icon">🗳️</div>
-                <h2 class="slip-title">ভোটার স্লিপ</h2>
-                <p class="slip-subtitle">ইউসুফগঞ্জ · রূপগঞ্জ · নারায়ণগঞ্জ</p>
-                <span class="slip-badge">★ ভোটার তথ্য ★</span>
+    <div class="app-container" id="appContainer">
+        <div class="header">
+            <div class="header-left">
+                <div class="header-icon">🗳️</div>
+                <h1>
+                    <span class="highlight">ভোটার তালিকা ২০২৬</span>
+                    <small>রূপগঞ্জ · ইউসুফগঞ্জ ইউনিয়ন</small>
+                    <small style="color: #ec4899; font-weight: 700;">প্রস্তুতকারক: জাকারিয়া</small>
+                </h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary" id="printBtn"><i class="fas fa-print"></i> প্রিন্ট করুন</button>
+                <button class="btn-success" id="downloadPdfBtn"><i class="fas fa-file-pdf"></i> PDF ডাউনলোড</button>
             </div>
         </div>
-        <div class="slip-serial-area-box">
-            <div class="serial-box">
-                <span class="label"><i class="fas fa-hashtag"></i> সিরিয়াল</span>
-                <span class="value" id="slipSerial">—</span>
-            </div>
-            <div class="area-box">
-                <span class="label"><i class="fas fa-map-marker-alt"></i> এলাকা</span>
-                <span class="value" id="slipArea">—</span>
-            </div>
-        </div>
-        <div class="slip-body" id="slipBody">
-            <div class="slip-row"><span class="label">নাম</span><span class="value" id="slipName">—</span></div>
-            <div class="slip-row highlight-row-voter"><span class="label">ভোটার নম্বর</span><span class="value" id="slipVoterNo">—</span></div>
-            <div class="slip-row"><span class="label">পিতা</span><span class="value" id="slipFather">—</span></div>
-            <div class="slip-row"><span class="label">মাতা</span><span class="value" id="slipMother">—</span></div>
-            <div class="slip-row"><span class="label">পেশা</span><span class="value" id="slipProfession">—</span></div>
-            <div class="slip-row highlight-row-birth"><span class="label">জন্ম তারিখ</span><span class="value" id="slipBirth">—</span></div>
-            <div class="slip-row"><span class="label">ঠিকানা</span><span class="value" id="slipAddress">—</span></div>
-            <div class="slip-row highlight-row-gender"><span class="label">লিঙ্গ</span><span class="value" id="slipGender">—</span></div>
-        </div>
-        <div class="slip-footer">
-            <div class="slip-watermark"><span class="heart">❤️</span> ধন্যবাদ জাকারিয়া <span class="heart">❤️</span></div>
-            <div class="slip-actions">
-                <button class="slip-download-btn" id="slipDownloadBtn"><i class="fas fa-file-pdf"></i> PDF</button>
-            </div>
-        </div>
-    </div>
-</div>
 
-<script>
-(function() {
-    // All voters have area = "ইউসুফগঞ্জ" as per requirement
-    const myVoterData = [
-             
+        <div class="search-panel">
+            <input type="text" id="searchInput" placeholder="🔍 নাম, সিরিয়াল, ভোটার নম্বর, জন্ম তারিখ (ex: 1/1/2003, 01-01-2003)...">
+            <select id="areaFilter">
+                <option value="">সব এলাকা</option>
+                <option value="ইউসুফগঞ্জ">ইউসুফগঞ্জ</option>
+                <option value="ভোলানাথপুর">ভোলানাথপুর</option>
+                <option value="মাইজগাঁও">মাইজগাঁও</option>
+                <option value="ইউসুফগঞ্জ পূর্বাচল">ইউসুফগঞ্জ পূর্বাচল</option>
+                <option value="কাদিরারটেক">কাদিরারটেক</option>
+            </select>
+            <select id="genderFilter">
+                <option value="">সব লিঙ্গ</option>
+                <option value="পুরুষ">পুরুষ</option>
+                <option value="মহিলা">মহিলা</option>
+            </select>
+            <div class="btn-group">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> খুঁজুন</button>
+                <button class="clear-btn" id="clearBtn"><i class="fas fa-undo"></i> রিসেট</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="left">
+                <span class="stat-total"><i class="fas fa-users"></i> মোট ভোটার: <strong id="totalCount" style="margin-left:4px;">0</strong></span>
+                <span class="stat-male"><i class="fas fa-mars"></i> পুরুষ: <strong id="maleCount" style="margin-left:4px;">0</strong></span>
+                <span class="stat-female"><i class="fas fa-venus"></i> মহিলা: <strong id="femaleCount" style="margin-left:4px;">0</strong></span>
+                <span class="stat-result"><i class="fas fa-filter"></i> ফলাফল: <strong id="resultCount" style="margin-left:4px;">0</strong></span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>সিরিয়াল</th>
+                        <th>ভোটারের নাম</th>
+                        <th>ভোটার নম্বর</th>
+                        <th>পিতার নাম</th>
+                        <th>মাতার নাম</th>
+                        <th>জন্ম তারিখ</th>
+                        <th>এলাকা</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px;">
+            <button id="bottomPrev" disabled style="padding: 6px 16px; border-radius: 20px; border: 2px solid #cbd5e1; background: white; font-weight: 700; cursor: pointer;"><i class="fas fa-chevron-left"></i> পূর্বে</button>
+            <span id="bottomPageInfo" style="font-weight: 700; color: #334155;">পৃষ্ঠা ১ / ১</span>
+            <button id="bottomNext" style="padding: 6px 16px; border-radius: 20px; border: 2px solid #cbd5e1; background: white; font-weight: 700; cursor: pointer;">পরে <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="slipModal">
+        <div class="modal-content">
+            <button class="close-btn" id="modalCloseBtn">✕</button>
+            <div class="slip-header">
+                <div class="slip-icon">🗳️</div>
+                <h2 class="slip-title">ডিজিটাল ভোটার স্লিপ</h2>
+                <p class="slip-subtitle">ইউসুফগঞ্জ · রূপগঞ্জ · নারায়ণগঞ্জ</p>
+                <span class="slip-badge">★ নির্বাচন কমিশন তথ্যাবলী ★</span>
+            </div>
+
+            <div class="slip-serial-area-box">
+                <div class="serial-box">
+                    <span class="label"><i class="fas fa-hashtag"></i> সিরিয়াল:</span>
+                    <span class="value" id="slipSerial">—</span>
+                </div>
+                <div class="area-box">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> এলাকা:</span>
+                    <span class="value" id="slipArea">—</span>
+                </div>
+            </div>
+
+            <div class="slip-body">
+                <div class="slip-row"><span class="label">ভোটারের নাম:</span><span class="value" id="slipName">—</span></div>
+                <div class="slip-row voter-highlight"><span class="label">ভোটার নম্বর:</span><span class="value" id="slipVoterNo">—</span></div>
+                <div class="slip-row"><span class="label">পিতার নাম:</span><span class="value" id="slipFather">—</span></div>
+                <div class="slip-row"><span class="label">মাতার নাম:</span><span class="value" id="slipMother">—</span></div>
+                <div class="slip-row"><span class="label">পেশা:</span><span class="value" id="slipProfession">—</span></div>
+                <div class="slip-row highlight-row"><span class="label">জন্ম তারিখ:</span><span class="value" id="slipBirth">—</span></div>
+                <div class="slip-row"><span class="label">ঠিকানা:</span><span class="value" id="slipAddress">—</span></div>
+                <div class="slip-row"><span class="label">লিঙ্গ:</span><span class="value" id="slipGender">—</span></div>
+            </div>
+
+            <div class="slip-footer">
+                <div class="slip-watermark">❤️ ধন্যবাদ - প্রস্তুতকারক জাকারিয়া ❤️</div>
+                <div class="slip-actions">
+                    <button id="slipDownloadBtn"><i class="fas fa-file-pdf"></i> স্লিপ PDF ডাউনলোড করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const myVoterData = [
+                 
  { serial: "০০০১", name: "মোহাম্মদ সানাউল্লাহ মিঞা", voterNo: "৬৭১৪৭৯৭৬৬০০৯", father: "মোঃ উকিল উদ্দিন মিঞা", mother: "হাওয়াতোন নেছা", profession: "ব্যবসা", birth: "২৬/০৮/১৯৭২", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০২", name: "প্রাণ গোপাল সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪০", father: "সুরীন্দ্র সাহা", mother: "ঠাকুর দাসী", profession: "ব্যবসা", birth: "০৩/০৬/১৯৫৫", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০৩", name: "মিন্টু কুমার সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪২", father: "প্রাণ গোপাল সাহা", mother: "সবিতা রানী সাহা", profession: "ব্যবসা", birth: "১২/০৭/১৯৮৩", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
@@ -4079,340 +4063,279 @@
  
 
     
-   
-    ];
+        
+        
+        
+        
+        
+        
+        ];
 
-    const finalData = myVoterData.map(row => ({
-        ...row,
-        uniqueId: row.voterNo || row.serial + '_' + Math.random().toString(36).substr(2, 5),
-        address: row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ',
-        area: row.area || 'ইউসুফগঞ্জ',  // All are ইউসুফগঞ্জ
-        gender: row.gender || 'মহিলা'
-    }));
+        // ===== BANGLA + ENGLISH SEARCH UTILITIES =====
+        function normalize(str) { return (str || '').toString().toLowerCase(); }
 
-    const tbody = document.getElementById('tableBody');
-    const searchInput = document.getElementById('searchInput');
-    const areaFilter = document.getElementById('areaFilter');
-    const genderFilter = document.getElementById('genderFilter');
-    const searchBtn = document.getElementById('searchBtn');
-    const clearBtn = document.getElementById('clearBtn');
-    const totalSpan = document.getElementById('totalCount');
-    const resultSpan = document.getElementById('resultCount');
-    const maleSpan = document.getElementById('maleCount');
-    const femaleSpan = document.getElementById('femaleCount');
-    const bottomPrev = document.getElementById('bottomPrev');
-    const bottomNext = document.getElementById('bottomNext');
-    const bottomPageInfo = document.getElementById('bottomPageInfo');
-    const modal = document.getElementById('slipModal');
-    const modalClose = document.getElementById('modalCloseBtn');
-    const slipDownloadBtn = document.getElementById('slipDownloadBtn');
-    const darkToggle = document.getElementById('darkToggle');
-    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-
-    let currentPage = 1;
-    let pageSize = 200;
-    let filteredData = [...finalData];
-    let currentSlipRow = null;
-
-    function normalize(str) { return (str || '').toString().toLowerCase(); }
-
-    // ===== BANGLA + ENGLISH SEARCH (with transliteration) =====
-    function toEnglishName(bangla) {
-        if (!bangla) return '';
-        const map = {
-            'া': 'a', 'ি': 'i', 'ী': 'i', 'ু': 'u', 'ূ': 'u', 'ৃ': 'ri',
-            'ে': 'e', 'ৈ': 'oi', 'ো': 'o', 'ৌ': 'ou',
-            'ক': 'k', 'খ': 'kh', 'গ': 'g', 'ঘ': 'gh', 'ঙ': 'ng',
-            'চ': 'ch', 'ছ': 'chh', 'জ': 'j', 'ঝ': 'jh', 'ঞ': 'n',
-            'ট': 't', 'ঠ': 'th', 'ড': 'd', 'ঢ': 'dh', 'ণ': 'n',
-            'ত': 't', 'থ': 'th', 'দ': 'd', 'ধ': 'dh', 'ন': 'n',
-            'প': 'p', 'ফ': 'ph', 'ব': 'b', 'ভ': 'bh', 'ম': 'm',
-            'য': 'y', 'র': 'r', 'ল': 'l', 'শ': 'sh', 'ষ': 'sh',
-            'স': 's', 'হ': 'h', 'ড়': 'r', 'ঢ়': 'rh', 'য়': 'y'
-        };
-        return bangla.split('').map(char => map[char] || char).join('');
-    }
-
-    function toEnglishNum(str) {
-        if (!str) return '';
-        return str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-    }
-
-    function normalizeBirthForSearch(birthStr) {
-        if (!birthStr) return '';
-        let eng = birthStr.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-        let cleaned = eng.replace(/[\/\-\\\.]/g, '.').replace(/\s/g, '');
-        let parts = cleaned.split('.');
-        if (parts.length === 3) {
-            let day = parts[0].replace(/^0+/, '') || '0';
-            let month = parts[1].replace(/^0+/, '') || '0';
-            let year = parts[2];
-            return `${day}.${month}.${year}`;
-        }
-        return cleaned;
-    }
-
-    function matchesSearch(row, query) {
-        if (!query) return true;
-        const q = query.toLowerCase().trim();
-
-        const serialEng = toEnglishNum(row.serial);
-        const voterEng = toEnglishNum(row.voterNo);
-        const nameEng = toEnglishName(row.name);
-        const fatherEng = toEnglishName(row.father);
-        const motherEng = toEnglishName(row.mother);
-        const professionEng = toEnglishName(row.profession);
-        const areaEng = toEnglishName(row.area);
-        const birthNormalized = normalizeBirthForSearch(row.birth);
-        const birthOrig = row.birth || '';
-
-        const searchText = [
-            row.serial, serialEng,
-            row.name, row.name.toLowerCase(), nameEng,
-            row.voterNo, voterEng,
-            row.father, row.father.toLowerCase(), fatherEng,
-            row.mother, row.mother.toLowerCase(), motherEng,
-            row.profession, row.profession.toLowerCase(), professionEng,
-            birthOrig, birthNormalized,
-            row.address, row.address.toLowerCase(),
-            row.gender, row.gender.toLowerCase(),
-            row.area, row.area.toLowerCase(), areaEng
-        ].join(' ').toLowerCase();
-
-        const queryWords = q.split(/\s+/).filter(w => w.length > 0);
-        if (queryWords.length > 1) {
-            return queryWords.every(word => searchText.includes(word));
-        }
-        return searchText.includes(q);
-    }
-
-    // Area filter - matches ONLY the area field, not address
-    function matchesArea(row, area) {
-        if (!area) return true;
-        return normalize(row.area || '').includes(normalize(area));
-    }
-
-    function matchesGender(row, gender) {
-        if (!gender) return true;
-        return normalize(row.gender) === normalize(gender);
-    }
-
-    function filterData() {
-        const query = searchInput.value;
-        const area = areaFilter.value;
-        const gender = genderFilter.value;
-        filteredData = finalData.filter(row => {
-            return matchesSearch(row, query) && matchesArea(row, area) && matchesGender(row, gender);
-        });
-        currentPage = 1;
-        renderPage();
-    }
-
-    function renderPage() {
-        const start = (currentPage - 1) * pageSize;
-        const end = Math.min(start + pageSize, filteredData.length);
-        const pageData = filteredData.slice(start, end);
-
-        totalSpan.textContent = finalData.length;
-        maleSpan.textContent = filteredData.filter(r => r.gender === 'পুরুষ').length;
-        femaleSpan.textContent = filteredData.filter(r => r.gender === 'মহিলা').length;
-        resultSpan.textContent = filteredData.length;
-
-        const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
-        bottomPageInfo.textContent = `পৃষ্ঠা ${currentPage} / ${totalPages}`;
-        bottomPrev.disabled = currentPage <= 1;
-        bottomNext.disabled = currentPage >= totalPages;
-
-        if (pageData.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--text-secondary);"><i class="fas fa-search" style="margin-right:8px;"></i>কোনো ভোটার খুঁজে পাওয়া যায়নি</td></tr>`;
-            return;
+        function toEnglishName(bangla) {
+            if (!bangla) return '';
+            const map = {
+                'া': 'a', 'ি': 'i', 'ী': 'i', 'ু': 'u', 'ূ': 'u', 'ৃ': 'ri',
+                'ে': 'e', 'ৈ': 'oi', 'ো': 'o', 'ৌ': 'ou',
+                'ক': 'k', 'খ': 'kh', 'গ': 'g', 'ঘ': 'gh', 'ঙ': 'ng',
+                'চ': 'ch', 'ছ': 'chh', 'জ': 'j', 'ঝ': 'jh', 'ঞ': 'n',
+                'ট': 't', 'ঠ': 'th', 'ড': 'd', 'ঢ': 'dh', 'ণ': 'n',
+                'ত': 't', 'থ': 'th', 'দ': 'd', 'ধ': 'dh', 'ন': 'n',
+                'প': 'p', 'ফ': 'ph', 'ব': 'b', 'ভ': 'bh', 'ম': 'm',
+                'য': 'y', 'র': 'r', 'ল': 'l', 'শ': 'sh', 'ষ': 'sh',
+                'স': 's', 'হ': 'h', 'ড়': 'r', 'ঢ়': 'rh', 'য়': 'y'
+            };
+            return bangla.split('').map(char => map[char] || char).join('');
         }
 
-        let html = '';
-        pageData.forEach((row) => {
-            html += `<tr data-voter="${row.voterNo}">
-                <td class="serial-col">${row.serial || ''}</td>
-                <td class="name-col">${row.name || ''}</td>
-                <td>${row.voterNo || ''}</td>
-                <td>${row.father || ''}</td>
-                <td>${row.mother || ''}</td>
-                <td style="font-family:'Inter',monospace;font-size:12px;white-space:nowrap;">${row.birth || ''}</td>
-                <td>${row.area || ''}</td>
-            </tr>`;
-        });
-        tbody.innerHTML = html;
+        function toEnglishNum(str) {
+            if (!str) return '';
+            return str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        }
 
-        document.querySelectorAll('#voterTable tbody tr[data-voter]').forEach(tr => {
-            tr.addEventListener('click', function() {
-                const voterNo = this.dataset.voter;
-                const row = finalData.find(r => r.voterNo === voterNo);
-                if (row) { currentSlipRow = row; showSlip(row); }
+        // Advanced Birth Date Normalizer for Flexible Search (Handles lead zeroes & separators)
+        function getBirthVariants(birthStr) {
+            if (!birthStr) return [];
+            let eng = toEnglishNum(birthStr);
+            let cleaned = eng.replace(/[\/\-\\\.]/g, '.').replace(/\s/g, '');
+            let parts = cleaned.split('.');
+            
+            if (parts.length === 3) {
+                let dayNum = parseInt(parts[0], 10);
+                let monthNum = parseInt(parts[1], 10);
+                let yearStr = parts[2];
+
+                if (!isNaN(dayNum) && !isNaN(monthNum)) {
+                    let dTrim = dayNum.toString();
+                    let dPad = dTrim.padStart(2, '0');
+                    let mTrim = monthNum.toString();
+                    let mPad = mTrim.padStart(2, '0');
+
+                    let variants = [];
+                    const separators = ['.', '/', '-'];
+                    
+                    separators.forEach(sep => {
+                        variants.push(`${dTrim}${sep}${mTrim}${sep}${yearStr}`);
+                        variants.push(`${dPad}${sep}${mTrim}${sep}${yearStr}`);
+                        variants.push(`${dTrim}${sep}${mPad}${sep}${yearStr}`);
+                        variants.push(`${dPad}${sep}${mPad}${sep}${yearStr}`);
+                    });
+                    return variants;
+                }
+            }
+            return [cleaned, eng, birthStr];
+        }
+
+        function matchesSearch(row, query) {
+            if (!query) return true;
+            const q = query.toLowerCase().trim();
+
+            const serialEng = toEnglishNum(row.serial);
+            const voterEng = toEnglishNum(row.voterNo);
+            const nameEng = toEnglishName(row.name);
+            const fatherEng = toEnglishName(row.father);
+            const motherEng = toEnglishName(row.mother);
+            const professionEng = toEnglishName(row.profession);
+            const areaEng = toEnglishName(row.area);
+            const birthVariants = getBirthVariants(row.birth);
+
+            const searchText = [
+                row.serial, serialEng,
+                row.name, (row.name || '').toLowerCase(), nameEng,
+                row.voterNo, voterEng,
+                row.father, (row.father || '').toLowerCase(), fatherEng,
+                row.mother, (row.mother || '').toLowerCase(), motherEng,
+                row.profession, (row.profession || '').toLowerCase(), professionEng,
+                row.birth || '', ...birthVariants,
+                row.address, (row.address || '').toLowerCase(),
+                row.gender, (row.gender || '').toLowerCase(),
+                row.area, (row.area || '').toLowerCase(), areaEng
+            ].join(' ').toLowerCase();
+
+            const queryWords = q.split(/\s+/).filter(w => w.length > 0);
+            if (queryWords.length > 1) {
+                return queryWords.every(word => searchText.includes(word));
+            }
+            return searchText.includes(q);
+        }
+
+        (function() {
+            const finalData = myVoterData.map(row => ({
+                ...row,
+                uniqueId: row.voterNo || row.serial + '_' + Math.random().toString(36).substr(2, 5),
+                address: row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ',
+                area: row.area || 'ইউসুফগঞ্জ',
+                gender: row.gender || 'মহিলা'
+            }));
+
+            const tbody = document.getElementById('tableBody');
+            const searchInput = document.getElementById('searchInput');
+            const areaFilter = document.getElementById('areaFilter');
+            const genderFilter = document.getElementById('genderFilter');
+            const searchBtn = document.getElementById('searchBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const totalSpan = document.getElementById('totalCount');
+            const resultSpan = document.getElementById('resultCount');
+            const maleSpan = document.getElementById('maleCount');
+            const femaleSpan = document.getElementById('femaleCount');
+            const bottomPrev = document.getElementById('bottomPrev');
+            const bottomNext = document.getElementById('bottomNext');
+            const bottomPageInfo = document.getElementById('bottomPageInfo');
+            const modal = document.getElementById('slipModal');
+            const modalClose = document.getElementById('modalCloseBtn');
+            const slipDownloadBtn = document.getElementById('slipDownloadBtn');
+
+            let currentPage = 1;
+            let pageSize = 200;
+            let filteredData = [...finalData];
+            let currentSlipRow = null;
+
+            function highlightText(text, query) {
+                if (!query || !text) return text || '';
+                const q = query.toLowerCase().trim();
+                const words = q.split(/\s+/).filter(w => w.length > 0);
+                if (words.length === 0) return text;
+                let result = text;
+                const escapedWords = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+                const regex = new RegExp(`(${escapedWords.join('|')})`, 'gi');
+                return result.replace(regex, match => `<span class="highlight-word">${match}</span>`);
+            }
+
+            function filterData() {
+                const query = searchInput.value;
+                const area = areaFilter.value;
+                const gender = genderFilter.value;
+
+                filteredData = finalData.filter(row => {
+                    const matchesQ = matchesSearch(row, query);
+                    const matchesA = !area || row.area === area;
+                    const matchesG = !gender || row.gender === gender;
+                    return matchesQ && matchesA && matchesG;
+                });
+
+                currentPage = 1;
+                renderPage();
+            }
+
+            function getAreaClass(area) {
+                if (area.includes('ইউসুফগঞ্জ পূর্বাচল')) return 'area-purba';
+                if (area.includes('ইউসুফগঞ্জ')) return 'area-yousuf';
+                if (area.includes('ভোলানাথপুর')) return 'area-bhola';
+                if (area.includes('মাইজগাঁও')) return 'area-maiz';
+                if (area.includes('কাদিরারটেক')) return 'area-kadir';
+                return 'area-yousuf';
+            }
+
+            function renderPage() {
+                const start = (currentPage - 1) * pageSize;
+                const end = Math.min(start + pageSize, filteredData.length);
+                const pageData = filteredData.slice(start, end);
+                const query = searchInput.value;
+
+                totalSpan.textContent = finalData.length;
+                maleSpan.textContent = filteredData.filter(r => r.gender === 'পুরুষ').length;
+                femaleSpan.textContent = filteredData.filter(r => r.gender === 'মহিলা').length;
+                resultSpan.textContent = filteredData.length;
+
+                const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
+                const pageText = `পৃষ্ঠা ${currentPage} / ${totalPages}`;
+                bottomPageInfo.textContent = pageText;
+
+                bottomPrev.disabled = currentPage <= 1;
+                bottomNext.disabled = currentPage >= totalPages;
+
+                if (pageData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="padding:30px;font-weight:700;color:#64748b;"><i class="fas fa-search" style="margin-right:8px;color:#ef4444;"></i>কোনো ভোটার খুঁজে পাওয়া যায়নি</td></tr>`;
+                    return;
+                }
+
+                let html = '';
+                pageData.forEach((row, index) => {
+                    const highlightedName = query ? highlightText(row.name, query) : row.name;
+                    const areaClass = getAreaClass(row.area);
+                    const serialColorClass = `serial-color-${(index % 5) + 1}`;
+
+                    html += `<tr data-voter="${row.voterNo}">
+                        <td><span class="serial-col ${serialColorClass}">${row.serial || ''}</span></td>
+                        <td class="name-col">${highlightedName || ''}</td>
+                        <td><span class="voter-no-col">${row.voterNo || ''}</span></td>
+                        <td style="font-weight:600;color:#334155;">${row.father || ''}</td>
+                        <td style="font-weight:600;color:#334155;">${row.mother || ''}</td>
+                        <td><span class="dob-col">${row.birth || ''}</span></td>
+                        <td><span class="area-badge ${areaClass}">${row.area || ''}</span></td>
+                    </tr>`;
+                });
+
+                tbody.innerHTML = html;
+
+                tbody.querySelectorAll('tr').forEach(tr => {
+                    tr.addEventListener('click', function() {
+                        const voterNo = this.dataset.voter;
+                        const row = finalData.find(r => r.voterNo === voterNo);
+                        if (row) showSlip(row);
+                    });
+                });
+            }
+
+            function showSlip(row) {
+                currentSlipRow = row;
+                document.getElementById('slipSerial').textContent = row.serial || '—';
+                document.getElementById('slipArea').textContent = row.area || 'ইউসুফগঞ্জ';
+                document.getElementById('slipName').textContent = row.name || '—';
+                document.getElementById('slipVoterNo').textContent = row.voterNo || '—';
+                document.getElementById('slipFather').textContent = row.father || '—';
+                document.getElementById('slipMother').textContent = row.mother || '—';
+                document.getElementById('slipProfession').textContent = row.profession || '—';
+                document.getElementById('slipBirth').textContent = row.birth || '—';
+                document.getElementById('slipAddress').textContent = row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ';
+                document.getElementById('slipGender').textContent = row.gender || 'মহিলা';
+                modal.classList.add('active');
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+            }
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+            searchBtn.addEventListener('click', filterData);
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                areaFilter.value = '';
+                genderFilter.value = '';
+                filterData();
             });
-        });
-    }
 
-    function showSlip(row) {
-        document.getElementById('slipSerial').textContent = row.serial || '—';
-        document.getElementById('slipArea').textContent = row.area || 'ইউসুফগঞ্জ';
-        document.getElementById('slipName').textContent = row.name || '—';
-        document.getElementById('slipVoterNo').textContent = row.voterNo || '—';
-        document.getElementById('slipFather').textContent = row.father || '—';
-        document.getElementById('slipMother').textContent = row.mother || '—';
-        document.getElementById('slipProfession').textContent = row.profession || '—';
-        document.getElementById('slipBirth').textContent = row.birth || '—';
-        document.getElementById('slipAddress').textContent = row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ';
-        const gender = row.gender || 'মহিলা';
-        document.getElementById('slipGender').innerHTML = `<span class="slip-gender-badge ${gender === 'পুরুষ' ? 'male' : 'female'}">${gender}</span>`;
-        modal.classList.add('active');
-    }
+            searchInput.addEventListener('input', filterData);
+            areaFilter.addEventListener('change', filterData);
+            genderFilter.addEventListener('change', filterData);
 
-    function closeModal() { modal.classList.remove('active'); currentSlipRow = null; }
+            bottomPrev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderPage(); } });
+            bottomNext.addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredData.length / pageSize);
+                if (currentPage < totalPages) { currentPage++; renderPage(); }
+            });
 
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
 
-    slipDownloadBtn.addEventListener('click', function() {
-        if (!currentSlipRow) { alert('প্রথমে একটি ভোটার নির্বাচন করুন!'); return; }
-        const wrapper = document.createElement('div');
-        wrapper.style.cssText = 'font-family: "Inter", "Hind Siliguri", sans-serif; padding: 16px; max-width: 440px; margin: 0 auto; background: #f5f9ff; border-radius: 20px;';
-        const row = currentSlipRow;
-        wrapper.innerHTML = `
-            <div style="text-align:center;padding:16px 16px 12px;background:linear-gradient(135deg,#0a2647,#1a5a8c);color:white;border-radius:20px 20px 0 0;margin:-16px -16px 0 -16px;">
-                <div style="font-size:2rem;">🗳️</div>
-                <h2 style="margin:2px 0;font-weight:700;font-size:1rem;">ভোটার স্লিপ</h2>
-                <p style="font-size:0.5rem;opacity:0.8;">ইউসুফগঞ্জ · রূপগঞ্জ · নারায়ণগঞ্জ</p>
-            </div>
-            <div style="background:#e8f0fe;padding:8px 12px;margin:10px 0 10px;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-                <div style="display:flex;align-items:center;gap:6px;">
-                    <span style="font-weight:600;font-size:0.6rem;"><i class="fas fa-hashtag"></i> সিরিয়াল</span>
-                    <span style="font-size:1.8rem;font-weight:900;background:white;padding:0 12px;border-radius:8px;border:2px solid rgba(37,99,235,0.12);">${row.serial || '—'}</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.6);padding:2px 12px;border-radius:30px;">
-                    <span style="font-size:0.5rem;font-weight:600;"><i class="fas fa-map-marker-alt"></i> এলাকা</span>
-                    <span style="font-size:0.65rem;font-weight:700;">${row.area || 'ইউসুফগঞ্জ'}</span>
-                </div>
-            </div>
-            <div style="padding:0 2px;">
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#fafcff;border-radius:8px;margin-bottom:2px;border:1px solid #f0f4fa;">
-                    <span style="font-weight:600;font-size:0.65rem;">নাম</span>
-                    <span style="font-weight:500;font-size:0.7rem;">${row.name || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#eff6ff;border-radius:8px;margin-bottom:2px;border-left:4px solid #8b5cf6;">
-                    <span style="font-weight:600;font-size:0.65rem;">ভোটার নম্বর</span>
-                    <span style="font-weight:600;font-size:0.7rem;color:#7c3aed;">${row.voterNo || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#fafcff;border-radius:8px;margin-bottom:2px;border:1px solid #f0f4fa;">
-                    <span style="font-weight:600;font-size:0.65rem;">পিতা</span>
-                    <span style="font-weight:500;font-size:0.7rem;">${row.father || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#fafcff;border-radius:8px;margin-bottom:2px;border:1px solid #f0f4fa;">
-                    <span style="font-weight:600;font-size:0.65rem;">মাতা</span>
-                    <span style="font-weight:500;font-size:0.7rem;">${row.mother || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#fafcff;border-radius:8px;margin-bottom:2px;border:1px solid #f0f4fa;">
-                    <span style="font-weight:600;font-size:0.65rem;">পেশা</span>
-                    <span style="font-weight:500;font-size:0.7rem;">${row.profession || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#eff6ff;border-radius:8px;margin-bottom:2px;border-left:4px solid #0ea5e9;">
-                    <span style="font-weight:600;font-size:0.65rem;">জন্ম তারিখ</span>
-                    <span style="font-weight:600;font-size:0.7rem;color:#0284c7;font-family:'Inter',monospace;">${row.birth || '—'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#fafcff;border-radius:8px;margin-bottom:2px;border:1px solid #f0f4fa;">
-                    <span style="font-weight:600;font-size:0.65rem;">ঠিকানা</span>
-                    <span style="font-weight:500;font-size:0.7rem;">${row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ'}</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;padding:4px 10px;background:#eff6ff;border-radius:8px;margin-bottom:2px;border-left:4px solid #ec4899;">
-                    <span style="font-weight:600;font-size:0.65rem;">লিঙ্গ</span>
-                    <span style="font-weight:600;font-size:0.7rem;color:#be185d;background:${row.gender === 'পুরুষ' ? '#dbeafe' : '#fce4ec'};padding:0 12px;border-radius:30px;">${row.gender || 'মহিলা'}</span>
-                </div>
-            </div>
-            <div style="text-align:center;color:#94a3b8;border-top:2px dashed #e3eaf2;padding-top:8px;margin-top:8px;font-size:0.5rem;letter-spacing:1px;">
-                ❤️ ধন্যবাদ জাকারিয়া ❤️
-            </div>
-        `;
-        html2pdf().set({ 
-            margin: [0.4, 0.4, 0.4, 0.4], 
-            filename: `voter_slip_${row.voterNo || 'unknown'}.pdf`, 
-            image: { type: 'jpeg', quality: 0.98 }, 
-            html2canvas: { scale: 2, letterRendering: true, useCORS: true, logging: false }, 
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } 
-        }).from(wrapper).save();
-    });
+            slipDownloadBtn.addEventListener('click', function() {
+                if (!currentSlipRow) return;
+                const element = document.querySelector('.modal-content');
+                html2pdf().set({
+                    margin: 0.2,
+                    filename: `Voter_Slip_${currentSlipRow.voterNo}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                }).from(element).save();
+            });
 
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
-
-    downloadPdfBtn.addEventListener('click', function() {
-        const wrapper = document.createElement('div');
-        wrapper.style.cssText = 'font-family: "Inter", "Hind Siliguri", sans-serif; padding: 16px; background: white;';
-        let tableHTML = `
-            <h2 style="text-align:center;color:#0a2647;margin-bottom:8px;font-size:16px;">🗳️ ভোটার তালিকা</h2>
-            <p style="text-align:center;color:#5a7a9a;margin-bottom:12px;font-size:11px;">রূপগঞ্জ · ইউসুফগঞ্জ</p>
-            <table style="width:100%;border-collapse:collapse;font-size:9px;">
-                <thead>
-                    <tr style="background:#e2ebf5;">
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">সিরিয়াল</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">নাম</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">ভোটার নম্বর</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">পিতা</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">মাতা</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">জন্ম তারিখ</th>
-                        <th style="border:1px solid #c6d6e8;padding:4px;text-align:center;">এলাকা</th>
-                    </tr>
-                </thead>
-                <tbody>
-        `;
-        filteredData.forEach(row => {
-            tableHTML += `<tr>
-                <td style="border:1px solid #e9eff5;padding:3px;text-align:center;font-weight:600;">${row.serial || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;">${row.name || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;">${row.voterNo || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;">${row.father || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;">${row.mother || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;font-family:'Inter',monospace;">${row.birth || ''}</td>
-                <td style="border:1px solid #e9eff5;padding:3px;">${row.area || ''}</td>
-            </tr>`;
-        });
-        tableHTML += `</tbody></table><p style="text-align:center;color:#94a3b8;margin-top:8px;font-size:8px;">তৈরি করেছে জাকারিয়া ❤️</p>`;
-        wrapper.innerHTML = tableHTML;
-        html2pdf().set({ 
-            margin: [0.3, 0.3, 0.3, 0.3], 
-            filename: 'voter_list.pdf', 
-            image: { type: 'jpeg', quality: 0.98 }, 
-            html2canvas: { scale: 2, letterRendering: true, useCORS: true, logging: false }, 
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' } 
-        }).from(wrapper).save();
-    });
-
-    searchBtn.addEventListener('click', e => { e.preventDefault(); filterData(); });
-    clearBtn.addEventListener('click', e => {
-        e.preventDefault();
-        searchInput.value = '';
-        areaFilter.value = '';
-        genderFilter.value = '';
-        filterData();
-        searchInput.focus();
-    });
-    searchInput.addEventListener('input', filterData);
-    areaFilter.addEventListener('change', filterData);
-    genderFilter.addEventListener('change', filterData);
-    searchInput.addEventListener('keyup', e => { if (e.key === 'Enter') filterData(); });
-
-    bottomPrev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderPage(); } });
-    bottomNext.addEventListener('click', () => {
-        const totalPages = Math.ceil(filteredData.length / pageSize);
-        if (currentPage < totalPages) { currentPage++; renderPage(); }
-    });
-
-    darkToggle.addEventListener('click', function() {
-        document.body.classList.toggle('dark-mode');
-        const isDark = document.body.classList.contains('dark-mode');
-        this.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    });
-
-    filterData();
-    searchInput.focus();
-})();
-</script>
+            filterData();
+        })();
+    </script>
 </body>
 </html>
