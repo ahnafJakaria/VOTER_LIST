@@ -532,7 +532,89 @@
             justify-content: center;
             gap: 6px;
         }
-    </style>
+    
+/* ===== Voter Slip 7.7 visual theme for voter-list screen ===== */
+:root{
+ --bg-gradient:linear-gradient(135deg,#edf5f4 0%,#f4f7fb 55%,#e8f0f8 100%);
+ --glass-bg:#ffffff;--glass-border:#dce8e6;--text-main:#173b35;
+ --title-gradient:linear-gradient(90deg,#f7fffc,#e8fff6);
+ --area-yousuf:linear-gradient(135deg,#0d8065,#0b6d58);
+ --area-bhola:linear-gradient(135deg,#0d8065,#0b6d58);
+ --area-maiz:linear-gradient(135deg,#0d8065,#0b6d58);
+ --area-purba:linear-gradient(135deg,#0d8065,#0b6d58);
+ --area-kadir:linear-gradient(135deg,#0d8065,#0b6d58);
+}
+body{background:#f2f6f4;color:#17332c;padding:0;display:block;min-height:100vh}
+.app-container{width:100%;max-width:1500px;margin:0 auto;padding:0 16px 22px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.header{margin:0 -16px 14px;padding:15px 20px;background:linear-gradient(105deg,#0d6d5c 0%,#087e70 55%,#164c70 100%);color:#fff;border-bottom:4px solid #e9bd4b;gap:12px}
+.header-left{gap:12px}.header-icon{width:54px;height:54px;border-radius:50%;background:#e8fff5;color:#0d8065;box-shadow:0 3px 10px #002d2530;font-size:25px}
+.header h1{font-size:1.65rem;color:#fff}.header h1 .highlight{-webkit-text-fill-color:#fff;background:none;animation:none}
+.header h1 small{color:#d2eee4;font-size:.78rem}
+.header-actions button{padding:10px 16px;border-radius:10px;font-size:.85rem}
+.header-actions .btn-primary{background:#d92d4b}.header-actions .btn-success{background:#0d8065}
+.search-panel{background:#fff;border:1px solid #dbe7e2;border-radius:12px;padding:12px;gap:9px;box-shadow:0 2px 8px #123d3508}
+.search-panel input{border:1px solid #cfded7!important;border-radius:8px!important;padding:11px 12px!important;font-size:.92rem!important;color:#17332c!important}
+.search-panel select{border:1px solid #cfded7;border-radius:8px;padding:9px 10px;font-size:.88rem;color:#17332c}
+.search-panel .btn-group button{border-radius:8px;font-size:.86rem;padding:9px 14px}
+.search-panel .btn-group .search-btn{background:#0d8065}
+.search-panel .btn-group .clear-btn{background:#f0f5f2;color:#31584b;border:1px solid #d5e3dc}
+.stats-bar{background:transparent;padding:0;margin:0 0 12px;gap:10px}
+.stats-bar .left{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;font-size:.92rem}
+.stats-bar .left span{padding:10px 12px;border:1px solid #dbe7e2;border-radius:10px;box-shadow:none;background:#fff;justify-content:space-between}
+.stats-bar .left .stat-total{border-left:4px solid #0d8065;color:#0d6d5c}
+.stats-bar .left .stat-male{border-left:4px solid #2875a7;color:#245c82}
+.stats-bar .left .stat-female{border-left:4px solid #9560a7;color:#754786}
+.stats-bar .left .stat-result{border-left:4px solid #d39a30;color:#8b641d}
+.table-wrapper{border:1px solid #dbe7e2;border-radius:10px;overflow:auto;max-height:72vh;box-shadow:0 2px 10px #123d3508}
+table{font-size:.88rem;min-width:700px;table-layout:auto}
+th{background:#174e60!important;color:#fff;padding:10px 8px;font-size:.86rem;border-right:1px solid #ffffff35}
+th:nth-child(n){display:table-cell;width:auto}
+td{padding:9px 8px;border-bottom:1px solid #e3ece8;color:#203e37;font-size:.86rem}
+tbody tr:nth-child(even){background:#f1f8f8}
+tbody tr:hover{background:#e3f4ed}
+.name-col{font-size:.92rem;color:#145b51;font-weight:800;padding-left:9px}
+.voter-no-col{font-size:.82rem;color:#18566b;background:#edf6f8}
+.dob-col{font-size:.82rem;color:#176b58;background:#edf8f3;border-color:#d0e9dc}
+.serial-col{background:#fff2d8!important;color:#8a5b12!important;font-size:.82rem}
+.area-badge{background:#e5f5ee!important;color:#0d7059!important;font-size:.76rem;padding:3px 7px}
+.hide-mobile{display:table-cell}
+@media(min-width:768px){
+ .search-panel input{width:auto!important;flex:2 1 280px}
+ .search-filters{width:auto;flex:2 1 300px}
+ .search-panel .btn-group{width:auto}
+ .search-panel .btn-group button{flex:none}
+}
+@media(max-width:767px){
+ .app-container{padding:0 10px 18px}
+ .header{margin:0 -10px 12px;padding:13px 12px;align-items:flex-start}
+ .header-left{align-items:center;min-width:0}
+ .header-icon{width:42px;height:42px;font-size:20px;flex:0 0 42px}
+ .header h1{font-size:1.12rem;line-height:1.25}
+ .header h1 small{font-size:.68rem;margin-top:3px}
+ .header-actions{width:100%;justify-content:flex-end}
+ .header-actions button{font-size:.72rem;padding:7px 10px}
+ .search-panel{display:grid;grid-template-columns:1fr;gap:8px;padding:10px}
+ .search-panel input{width:100%!important;font-size:.86rem!important}
+ .search-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .search-panel select{min-width:0;width:100%;font-size:.78rem}
+ .search-panel .btn-group{width:100%}
+ .search-panel .btn-group button{flex:1;font-size:.8rem}
+ .stats-bar .left{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:.8rem}
+ .stats-bar .left span{padding:8px 9px}
+ .table-wrapper{max-height:68vh;overflow:auto}
+ table{min-width:760px;font-size:.8rem}
+ th,td{padding:8px 7px}
+ th{font-size:.78rem;white-space:nowrap}
+ .hide-mobile{display:table-cell}
+ .name-col{font-size:.82rem}
+ .voter-no-col,.dob-col{font-size:.76rem}
+}
+@media(max-width:380px){
+ .header h1{font-size:1rem}
+ .stats-bar .left{font-size:.74rem}
+}
+
+</style>
 </head>
 <body>
     <div class="app-container" id="appContainer">
@@ -652,6 +734,8 @@
     <script>
         const myVoterData = [
                   
+ 
+       
  { serial: "০০০১", name: "মোহাম্মদ সানাউল্লাহ মিঞা", voterNo: "৬৭১৪৭৯৭৬৬০০৯", father: "মোঃ উকিল উদ্দিন মিঞা", mother: "হাওয়াতোন নেছা", profession: "ব্যবসা", birth: "২৬/০৮/১৯৭২", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০২", name: "প্রাণ গোপাল সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪০", father: "সুরীন্দ্র সাহা", mother: "ঠাকুর দাসী", profession: "ব্যবসা", birth: "০৩/০৬/১৯৫৫", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০৩", name: "মিন্টু কুমার সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪২", father: "প্রাণ গোপাল সাহা", mother: "সবিতা রানী সাহা", profession: "ব্যবসা", birth: "১২/০৭/১৯৮৩", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
@@ -3975,6 +4059,7 @@
   { serial: "০০৩৩", name: "রতন চন্দ্র ঘোষ", voterNo: "৬৭১৪৭৯৭৬৬২২৪", father: "উপেন্দ্র চন্দ্র ঘোষ", mother: "গীতা রানী ঘোষ", profession: "ব্যবসা", birth: "০৬/০৯/১৯৬৫", gender: "পুরুষ", area: "ইউসুফগঞ্জ" }
  
 
+    
     
        
        
