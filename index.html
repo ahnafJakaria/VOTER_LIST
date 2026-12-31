@@ -589,7 +589,7 @@
         .stats-bar .left .stat-female { color: #9b4b82; border-left-color: #c36aa6; }
         .stats-bar .left .stat-result { color: #a36a16; border-left-color: #d99a32; }
 
-        /* Keep all seven columns available; on phones swipe horizontally. */
+        /* Keep all nine columns available; on phones swipe horizontally. */
         .table-wrapper {
             width: 100%;
             overflow: auto;
@@ -1007,7 +1007,149 @@
             .slip-ec-logo { print-color-adjust:exact !important; }
             .slip-watermark { print-color-adjust:exact !important; }
         }
-\n    </style>
+\n
+/* ===== Readability, full-screen layout and compact viewport fit ===== */
+html, body { min-height:100%; width:100%; }
+body { margin:0 !important; }
+.app-container {
+  width:100vw !important; max-width:none !important; min-height:100dvh !important;
+  box-sizing:border-box !important; padding-bottom:8px !important;
+}
+.table-wrapper {
+  max-height:calc(100dvh - 355px) !important;
+  min-height:300px !important;
+  overflow:auto !important;
+}
+/* Updated nine-column table sizing/order */
+.table-wrapper table { min-width:1320px !important; }
+.table-wrapper th:nth-child(1) { width:62px !important; }
+.table-wrapper th:nth-child(2) { width:205px !important; }
+.table-wrapper th:nth-child(3) { width:125px !important; }
+.table-wrapper th:nth-child(4) { width:160px !important; }
+.table-wrapper th:nth-child(5), .table-wrapper th:nth-child(6) { width:165px !important; }
+.table-wrapper th:nth-child(7) { width:205px !important; }
+.table-wrapper th:nth-child(8) { width:145px !important; }
+.table-wrapper th:nth-child(9) { width:78px !important; }
+.table-wrapper th:nth-child(2), .table-wrapper td:nth-child(2) {
+  width:205px !important; min-width:205px !important; max-width:205px !important;
+}
+.table-wrapper.name-compact th:nth-child(2), .table-wrapper.name-compact td:nth-child(2) {
+  width:150px !important; min-width:150px !important; max-width:150px !important;
+}
+/* Larger voter slip and more legible voter details */
+.modal-overlay { padding:0 !important; align-items:center !important; }
+.modal-content {
+  width:min(720px, 96vw) !important; max-width:720px !important;
+  max-height:96dvh !important; overflow-y:auto !important;
+  border-radius:18px !important;
+}
+.slip-header { padding:18px 18px 14px !important; }
+.slip-ec-logo { width:82px !important; height:82px !important; }
+.slip-title { font-size:1.65rem !important; }
+.slip-subtitle { font-size:.85rem !important; }
+.slip-badge { font-size:.76rem !important; padding:4px 12px !important; }
+.slip-serial-area-box { padding:10px 16px !important; margin:12px 16px 8px !important; }
+.slip-body { padding:8px 16px !important; gap:7px !important; }
+.slip-row {
+  padding:10px 14px !important; min-height:48px !important;
+  font-size:1.05rem !important; gap:12px !important;
+}
+.slip-row .label { font-size:1rem !important; flex:0 0 auto; }
+.slip-row .value { font-size:1.12rem !important; font-weight:800 !important; overflow-wrap:anywhere; }
+.slip-row:not(.voter-highlight) .value { color:#132f45 !important; }
+.slip-row.voter-highlight .value { font-size:1.22rem !important; }
+.slip-footer { padding:12px 16px 14px !important; }
+.slip-watermark { font-size:1.05rem !important; }
+.slip-actions button { padding:12px !important; font-size:1rem !important; }
+@media (max-width:767px) {
+  .app-container { padding-left:8px !important; padding-right:8px !important; padding-bottom:5px !important; }
+  .table-wrapper { max-height:calc(100dvh - 335px) !important; min-height:240px !important; }
+  .table-wrapper table { min-width:1280px !important; }
+  .table-wrapper th:nth-child(2), .table-wrapper td:nth-child(2) { width:185px !important; min-width:185px !important; max-width:185px !important; }
+  .table-wrapper.name-compact th:nth-child(2), .table-wrapper.name-compact td:nth-child(2) { width:145px !important; min-width:145px !important; max-width:145px !important; }
+  .modal-overlay { padding:0 !important; }
+  .modal-content {
+    width:100vw !important; max-width:none !important; height:100dvh !important;
+    max-height:100dvh !important; border-radius:0 !important;
+  }
+  .slip-header { padding:16px 12px 12px !important; }
+  .slip-ec-logo { width:72px !important; height:72px !important; }
+  .slip-title { font-size:1.45rem !important; }
+  .slip-body { padding:8px 10px !important; gap:7px !important; }
+  .slip-row { padding:10px 10px !important; min-height:46px !important; }
+  .slip-row .label { font-size:.92rem !important; }
+  .slip-row .value { font-size:1.02rem !important; }
+  .slip-row.voter-highlight .value { font-size:1.12rem !important; }
+  .slip-footer { padding:10px !important; }
+}
+@media print {
+  .modal-content { width:100% !important; max-width:none !important; max-height:none !important; }
+  .slip-row, .slip-row .label, .slip-row .value { print-color-adjust:exact !important; }
+}
+    
+        /* Final spacing and voter-name emphasis adjustments */
+        html, body { min-height: 0 !important; }
+        body { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+        #appContainer, .app-container {
+            min-height: 0 !important;
+            padding-bottom: 4px !important;
+            margin-bottom: 0 !important;
+        }
+        .table-wrapper {
+            margin-bottom: 0 !important;
+            max-height: calc(100dvh - 390px) !important;
+            min-height: 210px !important;
+        }
+        .table-wrapper th:nth-child(2) {
+            font-size: 16px !important;
+            font-weight: 900 !important;
+            letter-spacing: .1px;
+        }
+        .table-wrapper td:nth-child(2),
+        .table-wrapper td:nth-child(2) .name-col {
+            font-size: 17px !important;
+            font-weight: 900 !important;
+            line-height: 1.35 !important;
+        }
+        .table-wrapper.name-compact td:nth-child(2),
+        .table-wrapper.name-compact td:nth-child(2) .name-col {
+            font-size: 14px !important;
+        }
+        @media (max-width: 767px) {
+            .table-wrapper { max-height: calc(100dvh - 340px) !important; min-height: 190px !important; }
+            .table-wrapper th:nth-child(2) { font-size: 15px !important; }
+            .table-wrapper td:nth-child(2),
+            .table-wrapper td:nth-child(2) .name-col { font-size: 16px !important; }
+            .table-wrapper.name-compact td:nth-child(2),
+            .table-wrapper.name-compact td:nth-child(2) .name-col { font-size: 13.5px !important; }
+        }
+</style>
+<style>
+
+/* Final fix: remove the blank area below the pagination controls */
+html, body {
+    min-height: 0 !important;
+    height: auto !important;
+}
+body {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+#appContainer {
+    min-height: 0 !important;
+    height: auto !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 0 !important;
+}
+#appContainer > div[style*="justify-content: center"][style*="bottomPrev"] {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+#bottomPrev, #bottomNext, #bottomPageInfo {
+    vertical-align: middle;
+}
+
+</style>
 </head>
 <body>
     <div class="app-container" id="appContainer">
@@ -1063,11 +1205,10 @@
                     <tr>
                         <th>সিরিয়াল</th>
                         <th>ভোটারের নাম</th>
+                        <th>জন্ম তারিখ</th>
                         <th>ভোটার নং</th>
                         <th>পিতার নাম</th>
                         <th>মাতার নাম</th>
-                        <th>পেশা</th>
-                        <th>জন্ম তারিখ</th>
                         <th>ঠিকানা</th>
                         <th>ভোটার এলাকা</th>
                         <th>লিঙ্গ</th>
@@ -1112,7 +1253,6 @@
                 <div class="slip-row voter-highlight"><span class="label">ভোটার নম্বর:</span><span class="value" id="slipVoterNo">—</span></div>
                 <div class="slip-row"><span class="label">পিতার নাম:</span><span class="value" id="slipFather">—</span></div>
                 <div class="slip-row"><span class="label">মাতার নাম:</span><span class="value" id="slipMother">—</span></div>
-                <div class="slip-row"><span class="label">পেশা:</span><span class="value" id="slipProfession">—</span></div>
                 <div class="slip-row highlight-row"><span class="label">জন্ম তারিখ:</span><span class="value" id="slipBirth">—</span></div>
                 <div class="slip-row"><span class="label">ঠিকানা:</span><span class="value" id="slipAddress">—</span></div>
                 <div class="slip-row"><span class="label">লিঙ্গ:</span><span class="value" id="slipGender">—</span></div>
@@ -1129,7 +1269,11 @@
 
     <script>
         const myVoterData = [
-        
+                  
+
+
+
+               
  { serial: "০০০১", name: "মোহাম্মদ সানাউল্লাহ মিঞা", voterNo: "৬৭১৪৭৯৭৬৬০০৯", father: "মোঃ উকিল উদ্দিন মিঞা", mother: "হাওয়াতোন নেছা", profession: "ব্যবসা", birth: "২৬/০৮/১৯৭২", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০২", name: "প্রাণ গোপাল সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪০", father: "সুরীন্দ্র সাহা", mother: "ঠাকুর দাসী", profession: "ব্যবসা", birth: "০৩/০৬/১৯৫৫", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
   { serial: "০০০৩", name: "মিন্টু কুমার সাহা", voterNo: "৬৭১৪৭৯৭৬৬০৪২", father: "প্রাণ গোপাল সাহা", mother: "সবিতা রানী সাহা", profession: "ব্যবসা", birth: "১২/০৭/১৯৮৩", gender: "পুরুষ", area: "ইউসুফগঞ্জ" },
@@ -4454,6 +4598,7 @@
  
 
     
+
     
        
        
@@ -4630,7 +4775,7 @@
                 bottomNext.disabled = currentPage >= totalPages;
 
                 if (pageData.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="10" style="padding:20px;font-weight:700;color:#64748b;">কোনো তথ্য পাওয়া যায়নি</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="9" style="padding:20px;font-weight:700;color:#64748b;">কোনো তথ্য পাওয়া যায়নি</td></tr>`;
                     return;
                 }
 
@@ -4643,11 +4788,10 @@
                     html += `<tr data-voter="${row.voterNo}">
                         <td><span class="serial-col ${serialColorClass}">${row.serial || ''}</span></td>
                         <td class="name-col">${highlightedName || ''}</td>
+                        <td><span class="dob-col">${row.birth || ''}</span></td>
                         <td><span class="voter-no-col">${row.voterNo || ''}</span></td>
                         <td class="father-cell">${row.father || ''}</td>
                         <td class="mother-cell">${row.mother || ''}</td>
-                        <td class="profession-cell">${row.profession || '—'}</td>
-                        <td><span class="dob-col">${row.birth || ''}</span></td>
                         <td class="address-cell">${row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ'}</td>
                         <td><span class="area-badge ${areaClass}">${row.area || ''}</span></td>
                         <td><span class="gender-badge ${row.gender === 'মহিলা' ? 'female' : 'male'}">${row.gender || '—'}</span></td>
@@ -4673,10 +4817,9 @@
                 document.getElementById('slipVoterNo').textContent = row.voterNo || '—';
                 document.getElementById('slipFather').textContent = row.father || '—';
                 document.getElementById('slipMother').textContent = row.mother || '—';
-                document.getElementById('slipProfession').textContent = row.profession || '—';
                 document.getElementById('slipBirth').textContent = row.birth || '—';
                 document.getElementById('slipAddress').textContent = row.address || 'ইউসুফগঞ্জ, রূপগঞ্জ, নারায়ণগঞ্জ';
-                document.getElementById('slipGender').textContent = row.gender || 'মহিলা';
+                document.getElementById('slipGender').textContent = row.gender || '—';
                 modal.classList.add('active');
             }
 
@@ -4708,33 +4851,38 @@
             /* PDF GENERATION */
             document.getElementById('downloadPdfBtn').addEventListener('click', function() {
                 const element = document.getElementById('appContainer');
+                if (typeof window.html2pdf !== 'function') {
+                    window.print();
+                    return;
+                }
                 const opt = {
-                    margin:       0.1,
-                    filename:     'Voter_List_Yousufganj.pdf',
-                    image:        { type: 'jpeg', quality: 1.0 },
-                    html2canvas:  { scale: 2, useCORS: true, backgroundColor: null, logging: false },
-                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+                    margin: 0.1,
+                    filename: 'Voter_List_Yousufganj.pdf',
+                    image: { type: 'jpeg', quality: 1.0 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: null, logging: false },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
                 };
-                html2pdf().set(opt).from(element).save();
+                window.html2pdf().set(opt).from(element).save();
             });
 
             slipDownloadBtn.addEventListener('click', function() {
                 if (!currentSlipRow) return;
                 const element = document.getElementById('printableSlip');
-                
+                if (typeof window.html2pdf !== 'function') {
+                    window.print();
+                    return;
+                }
                 modalClose.style.display = 'none';
-
                 const opt = {
-                    margin:       0.1,
-                    filename:     `Voter_Slip_${currentSlipRow.voterNo}.pdf`,
-                    image:        { type: 'jpeg', quality: 1.0 },
-                    html2canvas:  { scale: 2, useCORS: true, backgroundColor: null, logging: false },
-                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    margin: 0.1,
+                    filename: `Voter_Slip_${currentSlipRow.voterNo}.pdf`,
+                    image: { type: 'jpeg', quality: 1.0 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: null, logging: false },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
                 };
-
-                html2pdf().set(opt).from(element).save().then(() => {
-                    modalClose.style.display = 'flex';
-                });
+                window.html2pdf().set(opt).from(element).save()
+                    .catch(error => { console.error('Slip PDF generation failed:', error); window.print(); })
+                    .finally(() => { modalClose.style.display = 'flex'; });
             });
 
             filterData();
@@ -4742,3 +4890,4 @@
     </script>
 </body>
 </html>
+
